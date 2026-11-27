@@ -31,5 +31,11 @@ export const profile: Profile = {
     name: "Badan Eksekutif Mahasiswa (BEM)",
     division: "Divisi Kajian Strategis dan Aksi (Kastrad)"
   },
-  skills: ["Komunikasi dengan Pasien", "Pendampingan Tindakan", "Sterilisasi Instrumen", "Dokumentasi Klinis", "Kerja Sama Tim"]
+  skills: [
+    { id: "communication", label: "Komunikasi dengan Pasien" },
+    { id: "assistance", label: "Pendampingan Tindakan" },
+    { id: "sterilization", label: "Sterilisasi Instrumen" },
+    { id: "documentation", label: "Dokumentasi Klinis" },
+    { id: "teamwork", label: "Kerja Sama Tim" }
+  ]
 };

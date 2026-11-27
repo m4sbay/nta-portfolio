@@ -22,6 +22,11 @@ export type Organization = {
   institution: string;
 };
 
+export type Skill = {
+  id: "communication" | "assistance" | "sterilization" | "documentation" | "teamwork";
+  label: string;
+};
+
 export type Profile = {
   name: string;
   profession: string;
@@ -32,7 +37,7 @@ export type Profile = {
   education: Education[];
   experience: Experience;
   organization: Organization;
-  skills: string[];
+  skills: Skill[];
   links?: { email?: string };
 };
 
@@ -83,10 +88,10 @@ export const profile: Profile = {
     institution: "Universitas Baiturrahmah"
   },
   skills: [
-    "Patient Communication",
-    "Chairside Assistance",
-    "Instrument Sterilization",
-    "Clinical Documentation",
-    "Teamwork"
+    { id: "communication", label: "Patient Communication" },
+    { id: "assistance", label: "Chairside Assistance" },
+    { id: "sterilization", label: "Instrument Sterilization" },
+    { id: "documentation", label: "Clinical Documentation" },
+    { id: "teamwork", label: "Teamwork" }
   ]
 };

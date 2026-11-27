@@ -3,6 +3,8 @@
 import ThemeToggle from "./ThemeToggle";
 import Image from "next/image";
 import { useId, type ReactNode } from "react";
+import { ClipboardList, HandHelping, MessageCircle, ShieldCheck, UsersRound, type LucideIcon } from "lucide-react";
+import type { Skill } from "../content/profile";
 import { useLanguage } from "./LanguageProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { WritingArticleBody } from "./writing/WritingArticleBody";
@@ -11,6 +13,14 @@ import { useParagraphAlignment } from "./useParagraphAlignment";
 const entryClassName = "grid gap-0.5 rounded-xl border border-border-subtle bg-card p-4 shadow-soft";
 const secondaryClassName = "text-muted";
 const contactLinkClassName = "font-normal underline decoration-focus decoration-1 underline-offset-2 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
+
+const skillIcons: Record<Skill["id"], LucideIcon> = {
+  communication: MessageCircle,
+  assistance: HandHelping,
+  sterilization: ShieldCheck,
+  documentation: ClipboardList,
+  teamwork: UsersRound
+};
 
 function ContentSection({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
@@ -96,9 +106,15 @@ export default function RightColumn() {
 
       <ContentSection title={t.sections.skills}>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-          {profile.skills.map(skill => (
-            <li className="rounded-md border border-border-control bg-card px-2 py-0.5 text-sm font-normal leading-5 text-muted" key={skill}>{skill}</li>
-          ))}
+          {profile.skills.map(skill => {
+            const Icon = skillIcons[skill.id];
+            return (
+              <li className="inline-flex items-center gap-1.5 rounded-md border border-border-control bg-card px-2 py-0.5 text-sm font-normal leading-5 text-muted" key={skill.id}>
+                <Icon size={14} strokeWidth={1.75} aria-hidden="true" focusable="false" className="shrink-0" />
+                <span>{skill.label}</span>
+              </li>
+            );
+          })}
         </ul>
       </ContentSection>
     </div>

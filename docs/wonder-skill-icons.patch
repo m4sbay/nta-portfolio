@@ -1,0 +1,84 @@
+--- a/src/component/RightColumn.tsx
++++ b/src/component/RightColumn.tsx
+@@ -3,12 +3,26 @@
+ import ThemeToggle from "./ThemeToggle";
+ import Image from "next/image";
+ import { useId, type ReactNode } from "react";
++import { ClipboardList, HandHelping, MessageCircle, ShieldCheck, UsersRound, type LucideIcon } from "lucide-react";
+ import { useLanguage } from "./LanguageProvider";
+ import LanguageSwitcher from "./LanguageSwitcher";
+ import { WritingArticleBody } from "./writing/WritingArticleBody";
+ import { useParagraphAlignment } from "./useParagraphAlignment";
+ 
+ const contactLinkClassName = "font-normal underline decoration-focus decoration-1 underline-offset-2 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
++
++const skillIcons: Record<string, LucideIcon> = {
++  "Patient Communication": MessageCircle,
++  "Komunikasi dengan Pasien": MessageCircle,
++  "Chairside Assistance": HandHelping,
++  "Pendampingan Tindakan": HandHelping,
++  "Instrument Sterilization": ShieldCheck,
++  "Sterilisasi Instrumen": ShieldCheck,
++  "Clinical Documentation": ClipboardList,
++  "Dokumentasi Klinis": ClipboardList,
++  "Teamwork": UsersRound,
++  "Kerja Sama Tim": UsersRound
++};
+ 
+ function ContentSection({ title, children, variant = "default" }: { title: string; children: ReactNode; variant?: "default" | "rail" }) {
+   const id = useId();
+@@ -100,9 +114,15 @@
+ 
+       <ContentSection title={t.sections.skills}>
+         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+-          {profile.skills.map(skill => (
+-            <li className="rounded-md border border-border-control bg-card px-2 py-0.5 text-sm font-normal leading-5 text-muted" key={skill}>{skill}</li>
+-          ))}
++          {profile.skills.map(skill => {
++            const Icon = skillIcons[skill];
++            return (
++              <li className="inline-flex items-center gap-1.5 rounded-md border border-border-control bg-card px-2 py-0.5 text-sm font-normal leading-5 text-muted" key={skill}>
++                {Icon && <Icon size={14} strokeWidth={1.75} aria-hidden="true" focusable="false" className="shrink-0" />}
++                <span>{skill}</span>
++              </li>
++            );
++          })}
+         </ul>
+       </ContentSection>
+     </div>
+--- a/package.json
++++ b/package.json
+@@ -13,6 +13,7 @@
+ 		"@react-three/fiber": "^8.18.0",
+ 		"@react-three/rapier": "^1.5.0",
+ 		"@tailwindcss/cli": "^4.3.3",
++		"lucide-react": "^1.38.0",
+ 		"meshline": "^3.3.1",
+ 		"next": "^14.2.23",
+ 		"next-themes": "^0.4.6",
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,6 +12,7 @@
+ 				"@react-three/fiber": "^8.18.0",
+ 				"@react-three/rapier": "^1.5.0",
+ 				"@tailwindcss/cli": "^4.3.3",
++				"lucide-react": "^1.38.0",
+ 				"meshline": "^3.3.1",
+ 				"next": "^14.2.23",
+ 				"next-themes": "^0.4.6",
+@@ -5724,6 +5725,15 @@
+ 			"dev": true,
+ 			"license": "ISC"
+ 		},
++		"node_modules/lucide-react": {
++			"version": "1.38.0",
++			"resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.38.0.tgz",
++			"integrity": "sha512-xZCyBd/wiVUDactoCc+42TjL0aB7EBOXsuX+tjz+W/sGzw2KhHpL1NOH3FIaVUcpimvUBpIYfz34Ofj9S5JEzQ==",
++			"license": "ISC",
++			"peerDependencies": {
++				"react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
++			}
++		},
+ 		"node_modules/maath": {
+ 			"version": "0.10.8",
+ 			"resolved": "https://registry.npmjs.org/maath/-/maath-0.10.8.tgz",

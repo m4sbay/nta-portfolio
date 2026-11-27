@@ -8,6 +8,7 @@ Bagian berikut mengoreksi snapshot historis di bawah berdasarkan codebase saat t
 - Pendidikan klinis di RSGMP adalah riwayat pendidikan; tidak ada konfirmasi praktik aktif, izin praktik, spesialisasi atau pengalaman dokter pascalulus.
 - Durasi pengalaman asisten ditunda karena sumber EN/ID bertentangan (satu vs dua tahun); `Experience.duration` opsional.
 - `LanguageProvider` mengatur EN/ID lewat cookie; metadata mengikuti locale. Dark/light mode memakai `next-themes`.
+- Skills memakai `{ id, label }` di kedua bahasa. `RightColumn.tsx` memetakan ID stabil ke ikon outline `lucide-react` (14px, stroke 1.75); ikon dekoratif mengikuti warna teks dan disembunyikan dari screen reader.
 - `RightColumn.tsx` merender profil; rich mention memakai registry `src/content/entities/`. Badge verifikasi dihapus karena dasar verifikasinya belum tersedia.
 - Rincian audit, usulan, alasan, kritik dan keputusan final: `docs/content-transition.md`.
 - Perubahan ini berfokus pada konten; sistem desain, layout, animasi dan arsitektur locale dipertahankan.
