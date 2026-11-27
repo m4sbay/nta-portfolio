@@ -8,17 +8,29 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { WritingArticleBody } from "./writing/WritingArticleBody";
 import { useParagraphAlignment } from "./useParagraphAlignment";
 
-const entryClassName = "grid gap-0.5 rounded-xl border border-border-subtle bg-card p-4 shadow-soft";
-const secondaryClassName = "text-muted";
 const contactLinkClassName = "font-normal underline decoration-focus decoration-1 underline-offset-2 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
 
-function ContentSection({ title, children }: { title: string; children: ReactNode }) {
+function ContentSection({ title, children, variant = "default" }: { title: string; children: ReactNode; variant?: "default" | "rail" }) {
   const id = useId();
+  const isRail = variant === "rail";
   return (
-    <section className="mt-8 w-full pt-6" aria-labelledby={id}>
-      <h2 id={id} className="mb-4 text-base font-normal leading-6 text-foreground">{title}</h2>
-      {children}
+    <section className={isRail ? "mt-8 flex w-full flex-wrap items-start gap-x-8 gap-y-4 border-t border-border-subtle pt-6" : "mt-8 w-full pt-6"} aria-labelledby={id}>
+      <h2 id={id} className={isRail ? "w-28 shrink-0 text-sm font-normal leading-6 text-foreground" : "mb-4 text-base font-normal leading-6 text-foreground"}>{title}</h2>
+      {isRail ? <div className="grid min-w-[min(100%,280px)] flex-1 gap-6">{children}</div> : children}
     </section>
+  );
+}
+
+function PortfolioEntry({ title, detail, status, children }: { title: string; detail: string; status?: string; children?: ReactNode }) {
+  return (
+    <article className="grid min-w-0 gap-1.5">
+      <div className={status ? "grid grid-cols-[minmax(0,1fr)_88px] items-start gap-3" : "block"}>
+        <h3 className="min-w-0 text-base font-medium leading-6 text-foreground">{title}</h3>
+        {status && <span className="inline-flex min-w-[76px] items-center justify-center justify-self-end whitespace-nowrap rounded-md bg-status px-1.5 py-0.5 text-xs font-medium leading-4 text-status-content">{status}</span>}
+      </div>
+      <p className="text-sm leading-6">{detail}</p>
+      {children}
+    </article>
   );
 }
 
@@ -44,14 +56,6 @@ export default function RightColumn() {
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1 text-base font-normal leading-6 text-foreground">
             <span>{profile.name}</span>
-            <Image
-              src="/verified.PNG"
-              alt={t.verified}
-              width={16}
-              height={16}
-              sizes="16px"
-              className="h-4 w-4 shrink-0 object-contain"
-            />
           </p>
           <p className="text-base font-normal leading-6">{profile.profession}</p>
           <p className="-mt-1 text-sm font-normal leading-6 text-muted">Universitas Baiturrahmah</p>
@@ -71,35 +75,27 @@ export default function RightColumn() {
         <WritingArticleBody content={profile.about} className="grid gap-4 text-base font-normal leading-6" paragraphClassName="auto-justify" />
       </ContentSection>
 
-      <ContentSection title={t.sections.education}>
-        <div className="grid gap-10">
-          {profile.education.map(entry => (
-            <article className={entryClassName} key={entry.program}>
-              <p className="text-base font-normal leading-6 text-foreground">{entry.program}</p>
-              <p>{entry.field} · {entry.institution}</p>
-              <p className={secondaryClassName}>{entry.status}</p>
-              {entry.clinicalTraining && <p className={secondaryClassName}>{t.clinicalTraining}: {entry.clinicalTraining}</p>}
-              <p className="auto-justify mt-2">{entry.description}</p>
-            </article>
-          ))}
-        </div>
+      <ContentSection title={t.sections.education} variant="rail">
+        {profile.education.map(entry => (
+          <PortfolioEntry key={entry.program} title={entry.program} detail={`${entry.field} · ${entry.institution}`} status={entry.status}>
+            {entry.clinicalTraining && <p className="text-sm leading-6">{t.clinicalTraining}: {entry.clinicalTraining}</p>}
+            {entry.period && <p className="text-[13px] leading-5">{entry.period}</p>}
+            <p className="mt-1.5 text-base leading-6">{entry.description}</p>
+          </PortfolioEntry>
+        ))}
       </ContentSection>
 
-      <ContentSection title={t.sections.experience}>
-        <article className={entryClassName}>
-          <p className="text-foreground">{profile.experience.title}</p>
-          <p>{profile.experience.location}</p>
-          <p className={secondaryClassName}>{profile.experience.duration}</p>
-          <p className="auto-justify mt-2">{profile.experience.description}</p>
-        </article>
+      <ContentSection title={t.sections.experience} variant="rail">
+        <PortfolioEntry title={profile.experience.employer} detail={profile.experience.title} status={profile.experience.employmentType}>
+          <p className="text-[13px] leading-5">{profile.experience.duration}</p>
+          <p className="text-sm leading-6">{profile.experience.location}</p>
+        </PortfolioEntry>
       </ContentSection>
 
-      <ContentSection title={t.sections.organization}>
-        <article className={entryClassName}>
-          <p className="text-foreground">{profile.organization.name}</p>
-          <p>{profile.organization.division}</p>
-          <p className={secondaryClassName}>{profile.organization.institution}</p>
-        </article>
+      <ContentSection title={t.sections.organization} variant="rail">
+        <PortfolioEntry title={profile.organization.name} detail={profile.organization.division}>
+          <p className="text-sm leading-6">{profile.organization.institution}</p>
+        </PortfolioEntry>
       </ContentSection>
 
       <ContentSection title={t.sections.skills}>

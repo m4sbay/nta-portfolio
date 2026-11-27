@@ -57,6 +57,8 @@
     --brand: #9fa1ff;
     --brand-light: #b5baff;
     --brand-surface: #eeeeff;
+    --status-background: #9fa1ff80;
+    --status-content: #47499b;
   }
 
   .dark {
@@ -73,6 +75,8 @@
     --brand: #353650;
     --brand-light: #b5baff;
     --brand-surface: #29293f;
+    --status-background: var(--brand);
+    --status-content: var(--brand-light);
   }
 
   body { background: var(--background); color: var(--foreground); }

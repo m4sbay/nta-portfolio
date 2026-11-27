@@ -5,15 +5,17 @@ export type Education = {
   program: string;
   field: string;
   status: string;
+  period?: string;
   clinicalTraining?: string;
   description: string;
 };
 
 export type Experience = {
+  employer: string;
   title: string;
+  employmentType: string;
   location: string;
   duration: string;
-  description: string;
 };
 
 export type Organization = {
@@ -37,46 +39,48 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "Dwi Sinta Maharani",
-  profession: "Dentistry Professional Student",
-  headline: "Currently completing clinical dental training at RSGMP Baiturrahmah.",
-  description: "Bachelor of Dentistry · Universitas Baiturrahmah",
+  name: "drg. Dwi Sinta Maharani",
+  profession: "Dentist",
+  headline: "A background in clinical dental training and chairside assistance.",
+  description: "Dentist Professional Program graduate · Universitas Baiturrahmah",
   about: [
     {
       type: "paragraph",
       segments: [
-        "Dentistry student at Universitas",
+        "I completed my professional dental education at Universitas ",
         { type: "mention", entity: "universitas-baiturrahmah" },
-        ", currently completing clinical training at ",
+        ", with clinical training at ",
         { type: "mention", entity: "rsgmp-baiturrahmah" },
         " Baiturrahmah."
       ]
     },
-    "Previously worked as a Dental Assistant for approximately one years, supporting patient communication, chairside assistance, instrument sterilization, clinical documentation, and teamwork in a clinical environment.",
-    "Also involved in the Student Executive Board (BEM), contributing to the Strategic Studies and Action Division (Kastrad)."
+    "Before qualifying as a dentist, I worked as a dental assistant, supporting patient communication, chairside assistance, instrument sterilization, clinical documentation, and teamwork.",
+    "During university, I also contributed to the Strategic Studies and Action Division (Kastrad) of the Student Executive Board (BEM)."
   ],
   education: [
     {
       institution: "Universitas Baiturrahmah",
       program: "Dentist Professional Program",
       field: "Dentistry",
-      status: "In progress",
+      status: "Completed",
       clinicalTraining: "RSGMP Baiturrahmah",
-      description: "Currently completing professional clinical training in Dentistry."
+      description: "Completed professional dental education, including clinical training at RSGMP Baiturrahmah."
     },
     {
       institution: "Universitas Baiturrahmah",
       program: "Bachelor of Dentistry",
       field: "Dentistry",
-      status: "Started 2021",
+      status: "Completed",
+      period: "Started 2021",
       description: "Completed undergraduate education in Dentistry, including academic and preclinical training in fundamental dental sciences, oral health, and patient care."
     }
   ],
   experience: {
+    employer: "Family Dental Solution (Fadents)",
     title: "Dental Assistant",
-    location: "Padang, West Sumatra, Indonesia",
-    duration: "Approximately 2 years",
-    description: "Assisted dentists during daily clinical procedures and supported general clinic operations. Responsibilities included patient preparation, chairside assistance, instrument sterilization, clinical documentation, and maintaining an organized treatment environment."
+    employmentType: "Part-time",
+    duration: "May 2026 – Aug 2026 · 4 mos",
+    location: "Padang, West Sumatra, Indonesia · On-site"
   },
   organization: {
     name: "Student Executive Board (BEM)",
