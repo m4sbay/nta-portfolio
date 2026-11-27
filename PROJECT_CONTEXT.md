@@ -6,10 +6,10 @@ Bagian berikut mengoreksi snapshot historis di bawah berdasarkan codebase saat t
 - Sumber konten EN: `src/content/profile.ts`; ID: `src/content/profile.id.ts`; string UI/metadata: `src/i18n/translations.ts`.
 - Pemilik telah menyelesaikan pendidikan profesi dan menyandang gelar **drg.**, berdasarkan instruksi pemilik proyek. Identitas utama **drg. Dwi Sinta Maharani**, profesi **Dentist / Dokter Gigi**.
 - Pendidikan klinis di RSGMP adalah riwayat pendidikan; tidak ada konfirmasi praktik aktif, izin praktik, spesialisasi atau pengalaman dokter pascalulus.
-- Durasi pengalaman asisten ditunda karena sumber EN/ID bertentangan (satu vs dua tahun); `Experience.duration` opsional.
+- Pengalaman asisten telah dikonfirmasi: Family Dental Solution (Fadents), paruh waktu, Mei–Agustus 2026 (4 bulan), Padang, on-site. `Experience` memakai employer, title, employmentType, location dan duration; deskripsi panjang dihapus.
 - `LanguageProvider` mengatur EN/ID lewat cookie; metadata mengikuti locale. Dark/light mode memakai `next-themes`.
 - Skills memakai `{ id, label }` di kedua bahasa. `RightColumn.tsx` memetakan ID stabil ke ikon outline `lucide-react` (14px, stroke 1.75); ikon dekoratif mengikuti warna teks dan disembunyikan dari screen reader.
-- `RightColumn.tsx` merender profil; rich mention memakai registry `src/content/entities/`. Badge verifikasi dihapus karena dasar verifikasinya belum tersedia.
+- `RightColumn.tsx` merender profil; pendidikan, pengalaman dan organisasi memakai layout left rail dari Wonder. Badge status memakai token ungu `status`/`status-content`; periode pendidikan terpisah dari status lewat `Education.period`. Rich mention memakai registry `src/content/entities/`. Badge verifikasi dihapus karena dasar verifikasinya belum tersedia.
 - Rincian audit, usulan, alasan, kritik dan keputusan final: `docs/content-transition.md`.
 - Perubahan ini berfokus pada konten; sistem desain, layout, animasi dan arsitektur locale dipertahankan.
 

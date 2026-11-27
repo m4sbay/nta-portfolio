@@ -22,6 +22,10 @@ const config: Config = {
         foreground: "var(--foreground)",
         "foreground-strong": "var(--foreground-strong)",
         muted: "var(--muted)",
+        status: {
+          DEFAULT: "var(--status-background)",
+          content: "var(--status-content)"
+        },
         surface: "var(--background)",
         "border-subtle": "var(--border)",
         "border-control": "var(--border-control)"

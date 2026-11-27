@@ -5,15 +5,17 @@ export type Education = {
   program: string;
   field: string;
   status: string;
+  period?: string;
   clinicalTraining?: string;
   description: string;
 };
 
 export type Experience = {
+  employer: string;
   title: string;
+  employmentType: string;
   location: string;
-  duration?: string;
-  description: string;
+  duration: string;
 };
 
 export type Organization = {
@@ -73,14 +75,17 @@ export const profile: Profile = {
       institution: "Universitas Baiturrahmah",
       program: "Bachelor of Dentistry",
       field: "Dentistry",
-      status: "Completed · Started 2021",
+      status: "Completed",
+      period: "Started 2021",
       description: "Completed undergraduate education in Dentistry, including academic and preclinical training in fundamental dental sciences, oral health, and patient care."
     }
   ],
   experience: {
+    employer: "Family Dental Solution (Fadents)",
     title: "Dental Assistant",
-    location: "Padang, West Sumatra, Indonesia",
-    description: "Assisted dentists during daily clinical procedures and supported general clinic operations. Responsibilities included patient preparation, chairside assistance, instrument sterilization, clinical documentation, and maintaining an organized treatment environment."
+    employmentType: "Part-time",
+    duration: "May 2026 – Aug 2026 · 4 mos",
+    location: "Padang, West Sumatra, Indonesia · On-site"
   },
   organization: {
     name: "Student Executive Board (BEM)",
