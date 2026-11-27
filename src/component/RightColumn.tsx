@@ -44,14 +44,6 @@ export default function RightColumn() {
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1 text-base font-normal leading-6 text-foreground">
             <span>{profile.name}</span>
-            <Image
-              src="/verified.PNG"
-              alt={t.verified}
-              width={16}
-              height={16}
-              sizes="16px"
-              className="h-4 w-4 shrink-0 object-contain"
-            />
           </p>
           <p className="text-base font-normal leading-6">{profile.profession}</p>
           <p className="-mt-1 text-sm font-normal leading-6 text-muted">Universitas Baiturrahmah</p>
@@ -89,7 +81,7 @@ export default function RightColumn() {
         <article className={entryClassName}>
           <p className="text-foreground">{profile.experience.title}</p>
           <p>{profile.experience.location}</p>
-          <p className={secondaryClassName}>{profile.experience.duration}</p>
+          {profile.experience.duration && <p className={secondaryClassName}>{profile.experience.duration}</p>}
           <p className="auto-justify mt-2">{profile.experience.description}</p>
         </article>
       </ContentSection>

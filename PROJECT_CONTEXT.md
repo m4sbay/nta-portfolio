@@ -1,3 +1,21 @@
+# Status terkini — transisi identitas dokter gigi
+
+Bagian berikut mengoreksi snapshot historis di bawah berdasarkan codebase saat tugas transisi konten.
+
+- Situs sekarang memiliki hero dua kolom, lanyard 3D, profil/About, pendidikan, pengalaman, organisasi, keterampilan dan kontak.
+- Sumber konten EN: `src/content/profile.ts`; ID: `src/content/profile.id.ts`; string UI/metadata: `src/i18n/translations.ts`.
+- Pemilik telah menyelesaikan pendidikan profesi dan menyandang gelar **drg.**, berdasarkan instruksi pemilik proyek. Identitas utama **drg. Dwi Sinta Maharani**, profesi **Dentist / Dokter Gigi**.
+- Pendidikan klinis di RSGMP adalah riwayat pendidikan; tidak ada konfirmasi praktik aktif, izin praktik, spesialisasi atau pengalaman dokter pascalulus.
+- Durasi pengalaman asisten ditunda karena sumber EN/ID bertentangan (satu vs dua tahun); `Experience.duration` opsional.
+- `LanguageProvider` mengatur EN/ID lewat cookie; metadata mengikuti locale. Dark/light mode memakai `next-themes`.
+- `RightColumn.tsx` merender profil; rich mention memakai registry `src/content/entities/`. Badge verifikasi dihapus karena dasar verifikasinya belum tersedia.
+- Rincian audit, usulan, alasan, kritik dan keputusan final: `docs/content-transition.md`.
+- Perubahan ini berfokus pada konten; sistem desain, layout, animasi dan arsitektur locale dipertahankan.
+
+---
+
+## Snapshot historis (commit 009f475)
+
 # PROJECT_CONTEXT
 
 > Dokumen ini dibuat agar AI lain (ChatGPT sebagai partner diskusi, Claude Code sebagai eksekutor) dapat langsung memahami project **tanpa** membaca seluruh source code.

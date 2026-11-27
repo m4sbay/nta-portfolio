@@ -2,29 +2,28 @@ import { profile as english, type Profile } from "./profile";
 
 export const profile: Profile = {
   ...english,
-  profession: "Mahasiswa Profesi Dokter Gigi",
-  headline: "Sedang menjalani pendidikan klinis kedokteran gigi di RSGMP Baiturrahmah.",
-  description: "Sarjana Kedokteran Gigi · Universitas Baiturrahmah",
+  profession: "Dokter Gigi",
+  headline: "Berbekal pendidikan klinis dan pengalaman sebagai asisten dokter gigi.",
+  description: "Lulusan Profesi Dokter Gigi · Universitas Baiturrahmah",
   about: [
     { type: "paragraph", segments: [
-      "Mahasiswa kedokteran gigi di Universitas",
+      "Saya menyelesaikan pendidikan profesi dokter gigi di Universitas ",
       { type: "mention", entity: "universitas-baiturrahmah" },
-      ", saat ini menjalani pendidikan klinis di ",
+      ", dengan pendidikan klinis di ",
       { type: "mention", entity: "rsgmp-baiturrahmah" },
       " Baiturrahmah."
     ] },
-    "Sebelumnya bekerja sebagai asisten dokter gigi selama sekitar dua tahun, membantu komunikasi dengan pasien, pendampingan tindakan, sterilisasi instrumen, dokumentasi klinis, serta kerja sama tim di lingkungan klinis.",
-    "Juga aktif di Badan Eksekutif Mahasiswa (BEM), berkontribusi dalam kegiatan Divisi Kajian Strategis dan Aksi (Kastrad)."
+    "Sebelum menjadi dokter gigi, saya bekerja sebagai asisten dokter gigi, membantu komunikasi dengan pasien, pendampingan tindakan, sterilisasi instrumen, dokumentasi klinis, serta kerja sama tim.",
+    "Selama kuliah, saya juga berkontribusi di Divisi Kajian Strategis dan Aksi (Kastrad), Badan Eksekutif Mahasiswa (BEM)."
   ],
   education: [
-    { ...english.education[0], program: "Program Profesi Dokter Gigi", field: "Kedokteran Gigi", status: "Sedang berlangsung", description: "Sedang menempuh pendidikan klinis profesi kedokteran gigi." },
-    { ...english.education[1], program: "Sarjana Kedokteran Gigi", field: "Kedokteran Gigi", status: "Mulai 2021", description: "Telah menyelesaikan pendidikan sarjana kedokteran gigi, mencakup pembelajaran akademik dan praklinis dalam ilmu dasar kedokteran gigi, kesehatan mulut, dan perawatan pasien." }
+    { ...english.education[0], program: "Program Profesi Dokter Gigi", field: "Kedokteran Gigi", status: "Selesai", description: "Telah menyelesaikan pendidikan profesi dokter gigi, termasuk pendidikan klinis di RSGMP Baiturrahmah." },
+    { ...english.education[1], program: "Sarjana Kedokteran Gigi", field: "Kedokteran Gigi", status: "Selesai · Mulai 2021", description: "Telah menyelesaikan pendidikan sarjana kedokteran gigi, mencakup pembelajaran akademik dan praklinis dalam ilmu dasar kedokteran gigi, kesehatan mulut, dan perawatan pasien." }
   ],
   experience: {
     ...english.experience,
     title: "Asisten Dokter Gigi",
     location: "Padang, Sumatera Barat, Indonesia",
-    duration: "Sekitar 2 tahun",
     description: "Membantu dokter gigi dalam tindakan klinis sehari-hari dan mendukung operasional klinik. Tanggung jawab mencakup persiapan pasien, pendampingan tindakan, sterilisasi instrumen, dokumentasi klinis, dan menjaga kerapian lingkungan perawatan."
   },
   organization: {
