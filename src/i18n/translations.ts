@@ -11,6 +11,7 @@ export const translations = {
   en: {
     profile: en,
     contact: { intro: "Find me on", or: "or" },
+    connect: { title: "Let’s connect", description: "Always happy to exchange ideas and meet new people.", action: "Say hello" },
     sections: { about: "About", education: "Education", experience: "Experience", organization: "Organization", skills: "Skills" },
     clinicalTraining: "Clinical training",
     identityCard: "Identity card of",
@@ -22,6 +23,7 @@ export const translations = {
   id: {
     profile: id,
     contact: { intro: "Temukan saya di", or: "atau" },
+    connect: { title: "Mari terhubung", description: "Senang bisa bertukar cerita dan mengenal orang baru.", action: "Sapa saya" },
     sections: { about: "Tentang", education: "Pendidikan", experience: "Pengalaman", organization: "Organisasi", skills: "Keahlian" },
     clinicalTraining: "Pendidikan klinis",
     identityCard: "Kartu identitas",

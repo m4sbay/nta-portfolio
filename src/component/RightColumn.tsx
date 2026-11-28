@@ -2,7 +2,7 @@
 
 import ThemeToggle from "./ThemeToggle";
 import Image from "next/image";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { ClipboardList, HandHelping, MessageCircle, ShieldCheck, UsersRound, type LucideIcon } from "lucide-react";
 import type { Skill } from "../content/profile";
 import { useLanguage } from "./LanguageProvider";
@@ -42,6 +42,19 @@ function PortfolioEntry({ title, detail, status, children }: { title: string; de
       {children}
     </article>
   );
+}
+
+function CopyrightYear() {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateYear = () => setYear(new Date().getFullYear());
+    updateYear();
+    const interval = window.setInterval(updateYear, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return <>{year}</>;
 }
 
 export default function RightColumn() {
@@ -103,24 +116,36 @@ export default function RightColumn() {
       </ContentSection>
 
       <ContentSection title={t.sections.organization} variant="rail">
-        <PortfolioEntry title={profile.organization.name} detail={profile.organization.division}>
+        <PortfolioEntry title={profile.organization.name} detail={profile.organization.division} status={profile.organization.status}>
+          <p className="text-[13px] leading-5">{profile.organization.period}</p>
           <p className="text-sm leading-6">{profile.organization.institution}</p>
         </PortfolioEntry>
       </ContentSection>
 
       <ContentSection title={t.sections.skills}>
-        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0 lg:grid-cols-2">
           {profile.skills.map(skill => {
             const Icon = skillIcons[skill.id];
             return (
-              <li className="inline-flex items-center gap-1.5 rounded-md border border-border-control bg-card px-2 py-0.5 text-sm font-normal leading-5 text-muted" key={skill.id}>
-                <Icon size={14} strokeWidth={1.75} aria-hidden="true" focusable="false" className="shrink-0" />
-                <span>{skill.label}</span>
+              <li className="flex min-w-0 items-start gap-2 text-[13px] font-normal leading-5 text-muted" key={skill.id}>
+                <Icon size={13} strokeWidth={1.75} aria-hidden="true" focusable="false" className="mt-[3.5px] shrink-0" />
+                <span className="min-w-0">{skill.label}</span>
               </li>
             );
           })}
         </ul>
       </ContentSection>
+
+      <ContentSection title={t.connect.title}>
+        <p className="text-sm leading-6">
+          {t.connect.description}{" "}
+          <a className={contactLinkClassName} href="mailto:sintamaharani1803@gmail.com">{t.connect.action}</a>.
+        </p>
+      </ContentSection>
+
+      <footer className="mt-8 border-t border-border-subtle pt-6 text-[13px] font-normal leading-5 text-muted">
+        <p>© <CopyrightYear /> Dwi Sinta Maharani</p>
+      </footer>
     </div>
   );
 }

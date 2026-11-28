@@ -3,12 +3,14 @@
 Bagian berikut mengoreksi snapshot historis di bawah berdasarkan codebase saat tugas transisi konten.
 
 - Situs sekarang memiliki hero dua kolom, lanyard 3D, profil/About, pendidikan, pengalaman, organisasi, keterampilan dan kontak.
+- Skills berupa daftar tanpa badge, teks/ikon 13px, satu kolom di mobile dan dua kolom pada `lg`. Di bawahnya ada sapaan EN/ID dengan tautan email, lalu copyright Dwi Sinta Maharani; tahun mengikuti tanggal browser dan diperiksa ulang setiap menit selama halaman terbuka.
+- Lanyard hanya ditampilkan dan di-mount pada viewport >=1024px (breakpoint `lg`). Pada layar lebih kecil, area visual disembunyikan tanpa menyisakan ruang; profil tetap satu kolom. `Hero.tsx` mengikuti perubahan viewport melalui `matchMedia`.
 - Sumber konten EN: `src/content/profile.ts`; ID: `src/content/profile.id.ts`; string UI/metadata: `src/i18n/translations.ts`.
 - Pemilik telah menyelesaikan pendidikan profesi dan menyandang gelar **drg.**, berdasarkan instruksi pemilik proyek. Identitas utama **drg. Dwi Sinta Maharani**, profesi **Dentist / Dokter Gigi**.
 - Pendidikan klinis di RSGMP adalah riwayat pendidikan; tidak ada konfirmasi praktik aktif, izin praktik, spesialisasi atau pengalaman dokter pascalulus.
 - Pengalaman asisten telah dikonfirmasi: Family Dental Solution (Fadents), paruh waktu, Mei–Agustus 2026 (4 bulan), Padang, on-site. `Experience` memakai employer, title, employmentType, location dan duration; deskripsi panjang dihapus.
 - `LanguageProvider` mengatur EN/ID lewat cookie; metadata mengikuti locale. Dark/light mode memakai `next-themes`.
-- Skills memakai `{ id, label }` di kedua bahasa. `RightColumn.tsx` memetakan ID stabil ke ikon outline `lucide-react` (14px, stroke 1.75); ikon dekoratif mengikuti warna teks dan disembunyikan dari screen reader.
+- Skills memakai `{ id, label }` di kedua bahasa. `RightColumn.tsx` memetakan ID stabil ke ikon outline `lucide-react` (13px, stroke 1.75); ikon dekoratif mengikuti warna teks dan disembunyikan dari screen reader.
 - `RightColumn.tsx` merender profil; pendidikan, pengalaman dan organisasi memakai layout left rail dari Wonder. Badge status memakai token ungu `status`/`status-content`; periode pendidikan terpisah dari status lewat `Education.period`. Rich mention memakai registry `src/content/entities/`. Badge verifikasi dihapus karena dasar verifikasinya belum tersedia.
 - Rincian audit, usulan, alasan, kritik dan keputusan final: `docs/content-transition.md`.
 - Perubahan ini berfokus pada konten; sistem desain, layout, animasi dan arsitektur locale dipertahankan.

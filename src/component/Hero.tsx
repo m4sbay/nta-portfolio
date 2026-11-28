@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "./LanguageProvider";
 import RightColumn from "./RightColumn";
@@ -14,6 +14,16 @@ export default function Hero() {
   const { t } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const visualRef = useRef<HTMLElement>(null);
+  const [showLanyard, setShowLanyard] = useState(false);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const update = () => setShowLanyard(desktop.matches);
+    update();
+    desktop.addEventListener("change", update);
+    return () => desktop.removeEventListener("change", update);
+  }, []);
+
   return (
     <section
       ref={heroRef}
@@ -26,10 +36,10 @@ export default function Hero() {
         </div>
         <figure
           ref={visualRef}
-          className="relative m-0 grid min-h-[clamp(28rem,125vw,44rem)] w-full min-w-0 lg:col-start-1 lg:row-start-1 lg:h-full lg:min-h-0 lg:overflow-hidden"
+          className="relative m-0 hidden w-full min-w-0 lg:col-start-1 lg:row-start-1 lg:grid lg:h-full lg:min-h-0 lg:overflow-hidden"
           aria-label={`${t.identityCard} ${t.profile.name}`}
         >
-          <Lanyard position={[0, 0, 20]} gravity={[0, -40, 0]} eventSource={visualRef} />
+          {showLanyard && <Lanyard position={[0, 0, 20]} gravity={[0, -40, 0]} eventSource={visualRef} />}
         </figure>
       </div>
     </section>

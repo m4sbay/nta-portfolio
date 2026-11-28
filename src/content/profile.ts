@@ -22,6 +22,8 @@ export type Organization = {
   name: string;
   division: string;
   institution: string;
+  status: string;
+  period: string;
 };
 
 export type Skill = {
@@ -60,7 +62,7 @@ export const profile: Profile = {
       ]
     },
     "Before qualifying as a dentist, I worked as a dental assistant, supporting patient communication, chairside assistance, instrument sterilization, clinical documentation, and teamwork.",
-    "During university, I also contributed to the Strategic Studies and Action Division (Kastrad) of the Student Executive Board (BEM)."
+    "In 2022, during university, I also contributed to the Strategic Studies and Action Division (Kastrad) of the Student Executive Board (BEM)."
   ],
   education: [
     {
@@ -90,7 +92,9 @@ export const profile: Profile = {
   organization: {
     name: "Student Executive Board (BEM)",
     division: "Strategic Studies and Action Division (Kastrad)",
-    institution: "Universitas Baiturrahmah"
+    institution: "Universitas Baiturrahmah",
+    status: "Completed",
+    period: "2022"
   },
   skills: [
     { id: "communication", label: "Patient Communication" },

@@ -14,7 +14,7 @@ export const profile: Profile = {
       " Baiturrahmah."
     ] },
     "Sebelum menjadi dokter gigi, saya bekerja sebagai asisten dokter gigi, membantu komunikasi dengan pasien, pendampingan tindakan, sterilisasi instrumen, dokumentasi klinis, serta kerja sama tim.",
-    "Selama kuliah, saya juga berkontribusi di Divisi Kajian Strategis dan Aksi (Kastrad), Badan Eksekutif Mahasiswa (BEM)."
+    "Pada 2022, selama kuliah, saya juga berkontribusi di Divisi Kajian Strategis dan Aksi (Kastrad), Badan Eksekutif Mahasiswa (BEM)."
   ],
   education: [
     { ...english.education[0], program: "Program Profesi Dokter Gigi", field: "Kedokteran Gigi", status: "Selesai", description: "Telah menyelesaikan pendidikan profesi dokter gigi, termasuk pendidikan klinis di RSGMP Baiturrahmah." },
@@ -30,7 +30,8 @@ export const profile: Profile = {
   organization: {
     ...english.organization,
     name: "Badan Eksekutif Mahasiswa (BEM)",
-    division: "Divisi Kajian Strategis dan Aksi (Kastrad)"
+    division: "Divisi Kajian Strategis dan Aksi (Kastrad)",
+    status: "Selesai"
   },
   skills: [
     { id: "communication", label: "Komunikasi dengan Pasien" },
